@@ -5,7 +5,7 @@
      camera screen loads them, so the second visit starts offline-fast.
    Bump VERSION when you deploy a changed index.html and want old copies dropped. */
 
-const VERSION = 'soiform-5';
+const VERSION = 'soiform-6';
 const SHELL = `${VERSION}-shell`;
 const LIB = `${VERSION}-lib`;
 
