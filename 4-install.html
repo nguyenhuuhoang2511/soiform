@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#08090a">
+<title>Cài Soi Form lên điện thoại</title>
+<link rel="manifest" href="./manifest.webmanifest">
+<link rel="icon" href="./favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="./apple-touch-icon-180.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<style>
+:root{
+  --bg:#08090a; --panel:#0e1012; --panel2:#141719;
+  --line:#23272b; --line2:#2f353b; --text:#f2efe7; --dim:#8b9197; --dim2:#5f666c;
+  --lime:#d8ff3e; --amber:#ffb84d;
+  --mono:ui-monospace,"SF Mono","Roboto Mono",Menlo,Consolas,monospace;
+  --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans)}
+body{padding:0 0 60px}
+.top{display:flex;align-items:center;gap:14px;padding:0 18px;height:46px;border-bottom:1px solid var(--line);background:#0a0b0c;position:sticky;top:0}
+.mark{font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700}
+.mark i{color:var(--lime);font-style:normal}
+.sep{width:1px;height:14px;background:var(--line2)}
+.ctx{font-family:var(--mono);font-size:11px;color:var(--dim);letter-spacing:.06em}
+main{max-width:720px;margin:0 auto;padding:34px 20px 0}
+h1{font-size:31px;line-height:1.1;letter-spacing:-.03em;margin:0 0 12px}
+h1 span{color:var(--lime)}
+p.sub{color:var(--dim);font-size:14px;line-height:1.6;margin:0 0 26px;max-width:60ch}
+.go{display:inline-flex;align-items:center;gap:12px;background:var(--lime);color:#0a0b0c;text-decoration:none;padding:13px 20px;font-size:14px;font-weight:700;border-radius:3px;margin-bottom:34px}
+.go:hover{filter:brightness(1.06)}
+section{border:1px solid var(--line);background:var(--panel);border-radius:3px;padding:16px 18px;margin-bottom:14px}
+section h2{margin:0 0 4px;font-size:16px;letter-spacing:-.01em;font-weight:650}
+section .tag{font-family:var(--mono);font-size:9px;letter-spacing:.16em;text-transform:uppercase;color:var(--dim2);display:block;margin-bottom:7px}
+ol{margin:10px 0 0;padding-left:20px;font-size:13.5px;line-height:1.65;color:#d6dbdf}
+ol li{padding:2px 0}
+ol b{color:var(--text)}
+.note{font-size:12.5px;line-height:1.6;color:var(--dim);margin:10px 0 0;padding-top:10px;border-top:1px solid #191c1f}
+.note b{color:var(--amber);font-weight:600}
+.warn{border-color:#4a3a1c}
+.warn h2{color:var(--amber)}
+footer{max-width:720px;margin:26px auto 0;padding:0 20px;font-size:11.5px;line-height:1.6;color:var(--dim2)}
+@media (max-width:560px){
+  h1{font-size:25px}
+  main{padding:24px 16px 0}
+  .sep{display:none}
+}
+</style>
+</head>
+<body>
+<div class="top">
+  <div class="mark">SOI<i>·</i>FORM</div>
+  <div class="sep"></div>
+  <div class="ctx">hướng dẫn cài</div>
+</div>
+<main>
+  <h1>Cài Soi Form<br><span>lên điện thoại.</span></h1>
+  <p class="sub">Soi Form chạy thẳng trên web, không phải tải ở App Store hay Google Play. Cài ra màn hình chính thì có icon riêng, mở là vào luôn, không thấy thanh địa chỉ.</p>
+  <a class="go" href="./index.html">Mở app <span>→</span></a>
+
+  <section>
+    <span class="tag">Bước chung</span>
+    <h2>Mở lần đầu</h2>
+    <ol>
+      <li>Bấm <b>Mở app</b>, chọn bài tập, rồi bấm <b>Bật camera</b>.</li>
+      <li>Trình duyệt hỏi quyền camera, bấm <b>Cho phép</b>.</li>
+      <li>Đợi khoảng 10 giây lần đầu để tải model nhận dạng (khoảng 9 MB). Các lần sau mở nhanh hơn vì đã lưu trên máy.</li>
+    </ol>
+  </section>
+
+  <section>
+    <span class="tag">iPhone · iPad</span>
+    <h2>Cài bằng Safari</h2>
+    <ol>
+      <li>Mở link này bằng <b>Safari</b> (không dùng Chrome trên iPhone).</li>
+      <li>Bấm nút <b>Chia sẻ</b> ở thanh dưới (hình vuông có mũi tên lên).</li>
+      <li>Kéo xuống, chọn <b>Thêm vào MH chính</b> (Add to Home Screen), rồi bấm <b>Thêm</b>.</li>
+      <li>Ra màn hình chính, bấm icon <b>Soi Form</b>.</li>
+    </ol>
+    <p class="note"><b>Nếu camera không lên</b> trong app đã cài: mở lại link bằng Safari. iOS đôi khi chặn camera ở chế độ app cài ra màn hình chính.</p>
+  </section>
+
+  <section>
+    <span class="tag">Android</span>
+    <h2>Cài bằng Chrome</h2>
+    <ol>
+      <li>Mở link bằng <b>Chrome</b>.</li>
+      <li>Bấm ba chấm <b>⋮</b> ở góc trên phải.</li>
+      <li>Chọn <b>Thêm vào màn hình chính</b> hoặc <b>Cài đặt ứng dụng</b>.</li>
+      <li>Bấm <b>Thêm</b> / <b>Cài đặt</b>.</li>
+    </ol>
+    <p class="note">Một số máy hiện sẵn dòng "Cài ứng dụng" ngay khi mở trang, bấm luôn cũng được.</p>
+  </section>
+
+  <section>
+    <span class="tag">Máy tính</span>
+    <h2>Cài trên Chrome hoặc Edge</h2>
+    <ol>
+      <li>Mở link bằng Chrome hoặc Edge.</li>
+      <li>Bấm icon <b>cài đặt</b> nhỏ ở cuối thanh địa chỉ (hình màn hình có mũi tên), hoặc menu <b>⋮</b> → <b>Cài Soi Form</b>.</li>
+      <li>App mở ra thành cửa sổ riêng.</li>
+    </ol>
+    <p class="note">Máy tính là chỗ chấm dễ nhất: đặt máy cách 3 bước chân, ngang tầm hông, quay ngang người.</p>
+  </section>
+
+  <section class="warn">
+    <span class="tag">Cần biết</span>
+    <h2>Dữ liệu của bạn</h2>
+    <p class="note" style="border-top:0;padding-top:0;margin-top:6px">Video camera chỉ xử lý ngay trên máy, không gửi lên server nào. Điểm từng rep và rep chuẩn lưu trong trình duyệt của chính máy đó, nên mỗi máy một bộ dữ liệu riêng, và xoá dữ liệu trang là mất. Điểm đo từ một camera 2D, dùng để tự đối chiếu, không phải chẩn đoán y khoa.</p>
+  </section>
+</main>
+<footer>Lần đầu cần mạng để tải model và thư viện. Sau đó mở lại vẫn chạy dù mạng yếu.</footer>
+</body>
+</html>
