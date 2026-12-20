@@ -2182,7 +2182,7 @@
 
     const state = {
       ex: EXERCISES[0],
-      facing: localStorage.getItem('soiform.facing') || 'environment',
+      facing: localStorage.getItem('soiform.agtest.facing') || 'environment',
       camCount: 0,
       source: 'camera', // 'camera' | 'file'
       stream: null,
@@ -2245,7 +2245,7 @@
     // Ghost store
     function loadGhost(group) {
       try {
-        const raw = localStorage.getItem('soiform.ghost.v2.' + group);
+        const raw = localStorage.getItem('soiform.agtest.ghost.v2.' + group);
         return raw ? JSON.parse(raw) : null;
       } catch (_) {
         return null;
@@ -2254,7 +2254,7 @@
 
     function saveGhost(group, ghost) {
       try {
-        localStorage.setItem('soiform.ghost.v2.' + group, JSON.stringify(ghost));
+        localStorage.setItem('soiform.agtest.ghost.v2.' + group, JSON.stringify(ghost));
       } catch (_) { /* ignore quota error */ }
     }
 
@@ -2508,7 +2508,7 @@
         const actualFacing = track && track.getSettings ? track.getSettings().facingMode : '';
         if (actualFacing === 'user' || actualFacing === 'environment') {
           state.facing = actualFacing;
-          try { localStorage.setItem('soiform.facing', state.facing); } catch (_) { /* ignore */ }
+          try { localStorage.setItem('soiform.agtest.facing', state.facing); } catch (_) { /* ignore */ }
         }
         state.source = 'camera';
         state.stream = stream;
@@ -2627,7 +2627,7 @@
         }
         const actualFacing = track && track.getSettings ? track.getSettings().facingMode : '';
         state.facing = (actualFacing === 'user' || actualFacing === 'environment') ? actualFacing : nextFacing;
-        try { localStorage.setItem('soiform.facing', state.facing); } catch (_) { /* ignore */ }
+        try { localStorage.setItem('soiform.agtest.facing', state.facing); } catch (_) { /* ignore */ }
         state.stream = stream;
         els.vid.srcObject = stream;
         await els.vid.play();
@@ -3211,9 +3211,10 @@
         }
       });
 
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+      // Ban xem truoc: KHONG dang ky service worker.
+      // sw.js cua ban production ghi moi lan dieu huong vao khoa cache ./index.html,
+      // mo trang nay o tab thuong se ghi de ban offline cua app that.
+      // Trang xem truoc chay truc tiep tu mang, khong cache.
     }
 
     /* =========================================================================
